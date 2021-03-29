@@ -1,45 +1,31 @@
 # fedora-kickstarts #
 
-This project is used to manage the Fedora kickstart files used in composing Fedora release images.
+Fedora kickstart files based on the f43 branch used to compose
+Fedora Server and Workstation images for Raspberry Pi with
+downstream kernel for aarch64 architecture.
 
-The master branch is used by rawhide and each release branch is used by that release.
+## Image composing (on Fedora and CentOS) ##
 
-All changes should be made via the PR workflow.
+    Install dependencies
 
-This project is packaged in Fedora as the spin-kickstarts package allowing users to see
-and modify the kickstart files for their local needs.
+    On CentOS:
+    # dnf install epel-release
 
-Maintainers for each image are listed in the `maintainers.toml` file.
+    On both Fedora and CentOS:
+    # dnf copr enable dwrobel/pykickstart
+    # dnf copr enable dwrobel/livecd-tools
+    # dnf clean expire-cache
+    # dnf install git pykickstart livecd-tools appliance-tools
 
-## To make a release ##
+    Note: Make sure that pykickstart and livecd-tools got installed from the copr repo.
+    In case pykickstart livecd-tools were installed previously, just update them.
+    # dnf update pykickstart livecd-tools
 
-    git clone ssh://git@pagure.io/fedora-kickstarts.git fedora-kickstarts
-    cd fedora-kickstarts
-    # If you need a specific branch other than master:
-    git checkout BRANCHNAME
-    # No tag has been added yet tag HEAD with
-    git tag VERSION
-    git push --tags
-    make
-    # Publish the released tar ball
-    make publish
-    # Clean up the generated files:
-    make clean
+    $ git clone https://pagure.io/forks/dwrobel/fedora-kickstarts.git
+    $ cd fedora-kickstarts
 
-## Build logs ##
+    Compose Fedora-Server image:
+    $ ./_build-server.sh
 
-To see build logs go to
-
-https://koji.fedoraproject.org/koji
-
-"Packages" tab, and filter by Fedora-Workstation-Live for example.
-
-Technical info about the officialy released images can be found at
-
-https://kojipkgs.fedoraproject.org/compose/
-
-# bug reports #
-
-Bugs should be reported to the spin-kickstarts bugzilla component:
-
-https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&component=spin-kickstarts
+    Compose Fedora-Workstation image:
+    $ ./_build-workstation.sh
