@@ -2,7 +2,10 @@
 %include fedora-disk-xbase.ks
 %include fedora-workstation-common.ks
 
-autopart --type=btrfs --noswap
+part btrfs.007 --fstype="btrfs" --size=8704
+btrfs none --label=fedora btrfs.007
+btrfs /home --subvol --name=home LABEL=fedora
+btrfs / --subvol --name=root LABEL=fedora
 
 %packages
 -initial-setup
