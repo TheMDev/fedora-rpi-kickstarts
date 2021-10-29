@@ -246,6 +246,10 @@ enable_uart=1
 # Based on: https://github.com/raspberrypi/linux/blob/rpi-4.19.y/arch/arm/boot/dts/overlays/gpio-fan-overlay.dts
 dtoverlay=gpio-fan,temp=65000
 
+# Realtime clock module
+# Note: do not forget to desolder SDL/SDL pull-up resistors!
+# dtoverlay=i2c-rtc,ds1307
+
 # Enable audio (loads snd_bcm2835) and hardware watchdog
 dtparam=audio=on,watchdog=on
 
