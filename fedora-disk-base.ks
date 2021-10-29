@@ -273,4 +273,9 @@ disable_overscan=1
 
 EOF
 
+# The "/usr/lib/kernel/install.d/10-devicetree.install" script from uboot-tools package prevents older kernel packages from being removed cleanly during update:
+#   Erasing          : kernel-core-5.10.35-1.rpi.fc33.armv7hl
+#   warning: file /lib/modules/5.10.35-1.rpi.fc33.armv7hl/modules.builtin.alias.bin: remove failed: No such file or directory
+echo "FIRMWAREDT=True" >/etc/u-boot.conf
+
 %end
